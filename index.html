@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YangilikHub — So'nggi Yangiliklar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body { font-family: 'Source Sans 3', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Playfair Display', serif; }
+
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #dc2626;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .breaking-tag {
+      animation: pulse-red 2s infinite;
+    }
+    @keyframes pulse-red {
+      0%, 100% { background-color: #dc2626; }
+      50% { background-color: #b91c1c; }
+    }
+
+    .featured-overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 60%, transparent 100%);
+    }
+
+    .sidebar-item {
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .sidebar-item:hover {
+      border-color: #dc2626;
+      color: #dc2626;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <div class="bg-red-600 text-white text-sm py-1.5 px-4 flex items-center gap-3 overflow-hidden">
+    <span class="breaking-tag font-bold text-xs px-2 py-0.5 bg-white text-red-600 rounded uppercase tracking-widest shrink-0">Tezkor</span>
+    <p class="whitespace-nowrap overflow-hidden text-ellipsis">Prezident iqlim bo'yicha tarixiy shartnomani imzoladi — Jahon bozorlari yangi savdo siyosatiga munosabat bildirdi — Sport: Milliy jamoa chempionatni qo'lga kiritdi</p>
+  </div>
+
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <span class="bg-red-600 text-white font-display font-black text-xl px-3 py-1 rounded">YANGI</span>
+        <span class="font-display font-bold text-xl text-gray-900">LIK</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#" class="nav-link font-semibold text-red-600 text-sm uppercase tracking-wide">Bosh sahifa</a>
+        <a href="#" class="nav-link font-semibold text-gray-700 hover:text-red-600 text-sm uppercase tracking-wide transition-colors">Texnologiya</a>
+        <a href="#" class="nav-link font-semibold text-gray-700 hover:text-red-600 text-sm uppercase tracking-wide transition-colors">Dunyo</a>
+        <a href="#" class="nav-link font-semibold text-gray-700 hover:text-red-600 text-sm uppercase tracking-wide transition-colors">Iqtisodiyot</a>
+        <a href="#" class="nav-link font-semibold text-gray-700 hover:text-red-600 text-sm uppercase tracking-wide transition-colors">Aloqa</a>
+
+        
+        
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <button class="text-gray-500 hover:text-red-600 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+          </svg>
+        </button>
+        <button class="md:hidden text-gray-700">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="md:hidden border-t border-gray-100 flex overflow-x-auto px-4 py-2 gap-6">
+      <a href="#" class="text-red-600 font-semibold text-sm whitespace-nowrap">Bosh sahifa</a>
+      <a href="#" class="text-gray-600 font-semibold text-sm whitespace-nowrap">Texnologiya</a>
+      <a href="#" class="text-gray-600 font-semibold text-sm whitespace-nowrap">Dunyo</a>
+      <a href="#" class="text-gray-600 font-semibold text-sm whitespace-nowrap">Iqtisodiyot</a>
+      <a href="#" class="text-gray-600 font-semibold text-sm whitespace-nowrap">Aloqa</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <div class="flex flex-col lg:flex-row gap-8">
+
+      <div class="flex-1 min-w-0">
+
+        <section class="mb-10">
+          <div class="relative rounded-2xl overflow-hidden h-96 md:h-[480px] card-hover cursor-pointer shadow-lg">
+            <img
+              alt=""
+              class="w-full h-full object-cover"
+            />
+            <div class="featured-overlay absolute inset-0"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-white">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="bg-green-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Dunyo</span>
+                <span class="text-gray-300 text-sm">18-fevral, 2026</span>
+              </div>
+              <h1 class="font-display text-2xl md:text-4xl font-bold leading-tight mb-3 ">
+                Tarixiy Iqlim Sammiti Uglerod Chiqindilari Bo'yicha Muhim Kelishuv Imzoladi
+              </h1>
+              <p class="text-gray-200 text-sm md:text-base max-w-2xl leading-relaxed">
+                Jenevada yig'ilgan dunyo rahbarlari 190 davlatni 2035-yilgacha uglerod chiqindilarini 60% ga kamaytirishga majbur qiladigan tarixiy bitimni imzoladilar — mutaxassislar buni tarixdagi eng muhim ekologik kelishuv deb baholamoqda.
+              </p>
+              
+            </div>
+          </div>
+        </section>
+
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-1 h-7 bg-red-600 rounded-full"></div>
+          <h2 class="font-display text-2xl font-bold">So'nggi Yangiliklar</h2>
+          <div class="flex-1 h-px bg-gray-200"></div>
+        </div>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover cursor-pointer border border-gray-100">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Texnologiya" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded-md">Texnologiya</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xs text-gray-400 mb-2 font-medium">18-fevral, 2026 · 5 daqiqa</p>
+              <h3 class="font-display font-bold text-lg leading-snug mb-2 hover:text-red-600 transition-colors">Sun'iy Intellekt Chiplari Iste'mol Elektronikasini O'zgartirmoqda</h3>
+              <p class="text-gray-500 text-sm leading-relaxed">Yangi avlod AI protsessorlari smartfonlardan tortib uy jihozlarigacha hamma narsani yangicha shakllantirayotgan ulkan imkoniyatlarni taqdim etmoqda.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <a href="#" class="text-red-600 text-xs font-semibold hover:underline">Batafsil →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover cursor-pointer border border-gray-100">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80" alt="Iqtisodiyot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded-md">Iqtisodiyot</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xs text-gray-400 mb-2 font-medium">17-fevral, 2026 · 4 daqiqa</p>
+              <h3 class="font-display font-bold text-lg leading-snug mb-2 hover:text-red-600 transition-colors">Jahon Fond Bozorlari Fed Qaroridan Keyin Keskin Ko'tarildi</h3>
+              <p class="text-gray-500 text-sm leading-relaxed">Federal Rezerv foiz stavkalarini o'zgartirmaganidan so'ng investorlar shodlik bilan kutib oldi va yirik indekslar rekord darajaga yetdi.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <a href="#" class="text-red-600 text-xs font-semibold hover:underline">Batafsil →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover cursor-pointer border border-gray-100">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=600&q=80" alt="Dunyo" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-md">Dunyo</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xs text-gray-400 mb-2 font-medium">17-fevral, 2026 · 6 daqiqa</p>
+              <h3 class="font-display font-bold text-lg leading-snug mb-2 hover:text-red-600 transition-colors">Yevropa Shaharlari Zamonaviy Shahar Rejalashtiruvida Peshqadam</h3>
+              <p class="text-gray-500 text-sm leading-relaxed">Amsterdam, Kopengagen va Vena barqaror shahar hayoti uchun yangi global standartlar belgilayotgan raqamli infratuzilmani shakllantirmoqda.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <a href="#" class="text-red-600 text-xs font-semibold hover:underline">Batafsil →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover cursor-pointer border border-gray-100">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Fan" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-purple-600 text-white text-xs font-bold px-2 py-1 rounded-md">Fan</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xs text-gray-400 mb-2 font-medium">16-fevral, 2026 · 7 daqiqa</p>
+              <h3 class="font-display font-bold text-lg leading-snug mb-2 hover:text-red-600 transition-colors">Kvant Hisoblashda Yangi Kashfiyot Dori Izlanishlarini Tezlashtiradi</h3>
+              <p class="text-gray-500 text-sm leading-relaxed">MIT olimlari molekulyar o'zaro ta'sirlarni misli ko'rilmagan tezlikda modellashtira oladigan yangi kvant algoritmini namoyish etdilar.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <a href="#" class="text-red-600 text-xs font-semibold hover:underline">Batafsil →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover cursor-pointer border border-gray-100">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Madaniyat" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-md">Madaniyat</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xs text-gray-400 mb-2 font-medium">16-fevral, 2026 · 3 daqiqa</p>
+              <h3 class="font-display font-bold text-lg leading-snug mb-2 hover:text-red-600 transition-colors">Xalqaro San'at Festivali Rekord 2 Million Tashrif Buyuruvchini Jalb Etdi</h3>
+              <p class="text-gray-500 text-sm leading-relaxed">Bu yilgi xalqaro san'at anjumani 80 dan ortiq davlatning ijodkorlarini nishonladi va texnologiya bilan an'anani uyg'unlashtirgan inshootlar namoyish etildi.</p>
+              <div class="mt-4 flex items-center justify-between">
+                
+                <a href="#" class="text-red-600 text-xs font-semibold hover:underline">Batafsil →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-xl overflow-hidden shadow-sm card-hover cursor-pointer border border-gray-100">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&q=80" alt="Sport" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded-md">Sport</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xs text-gray-400 mb-2 font-medium">15-fevral, 2026 · 4 daqiqa</p>
+              <h3 class="font-display font-bold text-lg leading-snug mb-2 hover:text-red-600 transition-colors">Milliy Jamoa Hayajonli Qaytish Bilan Oltin Medal Qo'lga Kiritdi</h3>
+              <p class="text-gray-500 text-sm leading-relaxed">Yarim vaqtda ikki gol orqada qolgan milliy jamoa ajoyib jamoaviy o'yin namoyish etib, xalqaro unvonni qo'lga kiritdi.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <a href="#" class="text-red-600 text-xs font-semibold hover:underline">Batafsil →</a>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <div class="text-center">
+          <a href="#" class="inline-block border-2 border-red-600 text-red-600 font-semibold px-8 py-3 rounded-full hover:bg-red-600 hover:text-white transition-colors duration-200 text-sm uppercase tracking-wider">Ko'proq Maqolalar</a>
+        </div>
+      </div>
+
+      <aside class="w-full lg:w-80 shrink-0 space-y-8">
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-1 h-6 bg-red-600 rounded-full"></div>
+            <h2 class="font-display font-bold text-xl">Mashhur</h2>
+          </div>
+          <div class="space-y-4">
+
+            <a href="#" class="flex gap-3 group">
+              <span class="text-3xl font-display font-black text-gray-100 group-hover:text-red-100 transition-colors leading-none w-8 shrink-0">01</span>
+              <div class="border-l-2 border-transparent group-hover:border-red-600 sidebar-item pl-3 transition-all">
+                <p class="text-sm font-semibold leading-snug group-hover:text-red-600 transition-colors">AI Chip Urushi: Kelgusi O'n Yillikda Kim G'alaba Qozonadi?</p>
+                <p class="text-xs text-gray-400 mt-1">Texnologiya · 18-fevral</p>
+              </div>
+            </a>
+
+            <a href="#" class="flex gap-3 group">
+              <span class="text-3xl font-display font-black text-gray-100 group-hover:text-red-100 transition-colors leading-none w-8 shrink-0">02</span>
+              <div class="border-l-2 border-transparent group-hover:border-red-600 sidebar-item pl-3 transition-all">
+                <p class="text-sm font-semibold leading-snug group-hover:text-red-600 transition-colors">Tinch Okeanidagi Suv Harorati Yangi Rekord Darajaga Yetdi</p>
+                <p class="text-xs text-gray-400 mt-1">Fan · 17-fevral</p>
+              </div>
+            </a>
+
+            <a href="#" class="flex gap-3 group">
+              <span class="text-3xl font-display font-black text-gray-100 group-hover:text-red-100 transition-colors leading-none w-8 shrink-0">03</span>
+              <div class="border-l-2 border-transparent group-hover:border-red-600 sidebar-item pl-3 transition-all">
+                <p class="text-sm font-semibold leading-snug group-hover:text-red-600 transition-colors">Tez Modaning Rivojlanayotgan Iqtisodiyotlarga Yashirin Ta'siri</p>
+                <p class="text-xs text-gray-400 mt-1">Iqtisodiyot · 16-fevral</p>
+              </div>
+            </a>
+
+            <a href="#" class="flex gap-3 group">
+              <span class="text-3xl font-display font-black text-gray-100 group-hover:text-red-100 transition-colors leading-none w-8 shrink-0">04</span>
+              <div class="border-l-2 border-transparent group-hover:border-red-600 sidebar-item pl-3 transition-all">
+                <p class="text-sm font-semibold leading-snug group-hover:text-red-600 transition-colors">Olti Yillik Tanaffusdan So'ng Tinchlik Muzokaralari Qayta Boshlandi</p>
+                <p class="text-xs text-gray-400 mt-1">Dunyo · 15-fevral</p>
+              </div>
+            </a>
+
+            <a href="#" class="flex gap-3 group">
+              <span class="text-3xl font-display font-black text-gray-100 group-hover:text-red-100 transition-colors leading-none w-8 shrink-0">05</span>
+              <div class="border-l-2 border-transparent group-hover:border-red-600 sidebar-item pl-3 transition-all">
+                <p class="text-sm font-semibold leading-snug group-hover:text-red-600 transition-colors">SpaceX Birinchi Tijorat Oy Missiyasini Ishga Tushirdi</p>
+                <p class="text-xs text-gray-400 mt-1">Fan · 14-fevral</p>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-1 h-6 bg-red-600 rounded-full"></div>
+            <h2 class="font-display font-bold text-xl">Kategoriyalar</h2>
+          </div>
+          <div class="space-y-2">
+            <a href="#" class="flex items-center justify-between py-2.5 px-4 rounded-lg hover:bg-red-50 hover:text-red-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <span class="text-lg"><i class="fa-solid fa-globe"></i></span>
+                <span class="font-medium text-sm">Dunyo Yangiliklari</span>
+              </div>
+              <span class="text-xs bg-gray-100 group-hover:bg-red-100 text-gray-500 group-hover:text-red-600 px-2 py-0.5 rounded-full font-semibold transition-colors">124</span>
+            </a>
+            <a href="#" class="flex items-center justify-between py-2.5 px-4 rounded-lg hover:bg-red-50 hover:text-red-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <span class="text-lg"><i class="fa-solid fa-laptop"></i></span>
+                <span class="font-medium text-sm">Texnologiya</span>
+              </div>
+              <span class="text-xs bg-gray-100 group-hover:bg-red-100 text-gray-500 group-hover:text-red-600 px-2 py-0.5 rounded-full font-semibold transition-colors">98</span>
+            </a>
+            <a href="#" class="flex items-center justify-between py-2.5 px-4 rounded-lg hover:bg-red-50 hover:text-red-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <span class="text-lg"><i class="fa-solid fa-chart-line"></i></span>
+                <span class="font-medium text-sm">Iqtisodiyot</span>
+              </div>
+              <span class="text-xs bg-gray-100 group-hover:bg-red-100 text-gray-500 group-hover:text-red-600 px-2 py-0.5 rounded-full font-semibold transition-colors">76</span>
+            </a>
+            <a href="#" class="flex items-center justify-between py-2.5 px-4 rounded-lg hover:bg-red-50 hover:text-red-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <span class="text-lg"><i class="fa-solid fa-microscope"></i></span>
+                <span class="font-medium text-sm">Fan</span>
+              </div>
+              <span class="text-xs bg-gray-100 group-hover:bg-red-100 text-gray-500 group-hover:text-red-600 px-2 py-0.5 rounded-full font-semibold transition-colors">54</span>
+            </a>
+            <a href="#" class="flex items-center justify-between py-2.5 px-4 rounded-lg hover:bg-red-50 hover:text-red-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <span class="text-lg"><i class="fa-solid fa-futbol"></i></span>
+                <span class="font-medium text-sm">Sport</span>
+              </div>
+              <span class="text-xs bg-gray-100 group-hover:bg-red-100 text-gray-500 group-hover:text-red-600 px-2 py-0.5 rounded-full font-semibold transition-colors">87</span>
+            </a>
+            <a href="#" class="flex items-center justify-between py-2.5 px-4 rounded-lg hover:bg-red-50 hover:text-red-600 transition-colors group">
+              <div class="flex items-center gap-3">
+                <span class="text-lg"><i class="fa-solid fa-landmark"></i></span>
+                <span class="font-medium text-sm">Madaniyat</span>
+              </div>
+              <span class="text-xs bg-gray-100 group-hover:bg-red-100 text-gray-500 group-hover:text-red-600 px-2 py-0.5 rounded-full font-semibold transition-colors">43</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-red-600 rounded-2xl p-6 text-white">
+          <h2 class="font-display font-bold text-xl mb-2">Xabardor Bo'ling</h2>
+          <p class="text-red-100 text-sm mb-4 leading-relaxed">Har kuni ertalab eng muhim yangiliklar elektron pochtangizga yetkazilsin.</p>
+          <input type="email" placeholder="Elektron pochta manzilingiz" class="w-full bg-white text-gray-900 rounded-lg px-4 py-2.5 text-sm mb-3 outline-none placeholder-gray-400" />
+          <button class="w-full bg-gray-900 text-white font-semibold py-2.5 rounded-lg text-sm hover:bg-gray-800 transition-colors">Bepul Obuna Bo'lish</button>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <footer class="bg-gray-900 text-gray-300 mt-16">
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <span class="bg-red-600 text-white font-display font-black text-lg px-2.5 py-0.5 rounded">YANGI</span>
+            <span class="font-display font-bold text-lg text-white">LIK</span>
+          </div>
+          <p class="text-sm leading-relaxed text-gray-400">
+            YangilikHub — so'nggi yangiliklar, chuqur tahlillar va muhim voqealar uchun ishonchli manbaingiz. Biz har kuni halol va mustaqil jurnalistikaga sodiq qolamiz.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-white text-lg mb-4">Tezkor Havolalar</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-red-400 transition-colors">Bosh sahifa</a></li>
+            <li><a href="#" class="hover:text-red-400 transition-colors">Texnologiya</a></li>
+            <li><a href="#" class="hover:text-red-400 transition-colors">Dunyo</a></li>
+            <li><a href="#" class="hover:text-red-400 transition-colors">Iqtisodiyot</a></li>
+            <li><a href="#" class="hover:text-red-400 transition-colors">Biz Bilan Bog'laning</a></li>
+            <li><a href="#" class="hover:text-red-400 transition-colors">Maxfiylik Siyosati</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-white text-lg mb-4">Bizni Kuzating</h3>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-sky-500 rounded-lg flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-pink-600 rounded-lg flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-red-700 rounded-lg flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+            </a>
+          </div>
+          <p class="text-sm text-gray-400 mt-5">
+            Yangilik yuboring:<br />
+            <a href="#" class="text-red-400 hover:underline font-medium">xabar@yangilik.uz</a>
+          </p>
+        </div>
+
+      </div>
+
+      <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+        <p class="text-sm text-gray-500">© 2026 YangilikHub.  Barcha huquqlar himoyalangan. Mualliflar: Mirzaxo'djayeva va Sunnatova.</p>
+        <div class="flex gap-6 text-sm text-gray-500">
+          <a href="#" class="hover:text-gray-300 transition-colors">Foydalanish Shartlari</a>
+          <a href="#" class="hover:text-gray-300 transition-colors">Maxfiylik Siyosati</a>
+          <a href="#" class="hover:text-gray-300 transition-colors">Cookie Sozlamalari</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+
+
+
